@@ -39,7 +39,7 @@
         })
         .catch(error => {
           document.getElementById("status").textContent =
-            "Anslutningen misslyckades: " + error;
+            "Fel: " + JSON.stringify(error);
         });
     }
   </script>

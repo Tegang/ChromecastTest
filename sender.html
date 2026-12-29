@@ -22,7 +22,7 @@
       const context = cast.framework.CastContext.getInstance();
 
       context.setOptions({
-        receiverApplicationId: applicationId,
+        receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
         autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
       });
 

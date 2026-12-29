@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pingisturnering – Starta TV</title>
+
+  <script>
+    const applicationId = "7C6EB4E7";
+
+    window.__onGCastApiAvailable = function(isAvailable) {
+      if (isAvailable) {
+        initializeCastApi();
+      } else {
+        document.getElementById("status").textContent =
+          "Google Cast kunde inte laddas.";
+      }
+    };
+
+    function initializeCastApi() {
+      const context = cast.framework.CastContext.getInstance();
+
+      context.setOptions({
+        receiverApplicationId: applicationId,
+        autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
+      });
+
+      document.getElementById("status").textContent =
+        "Redo att ansluta till Chromecast.";
+    }
+
+    function startCast() {
+      cast.framework.CastContext.getInstance()
+        .requestSession()
+        .then(() => {
+          document.getElementById("status").textContent =
+            "Ansluten till Chromecast.";
+        })
+        .catch(error => {
+          document.getElementById("status").textContent =
+            "Anslutningen misslyckades: " + error;
+        });
+    }
+  </script>
+
+  <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #101d35;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    google-cast-launcher {
+      width: 80px;
+      height: 80px;
+      --connected-color: #3cb44b;
+      --disconnected-color: white;
+    }
+
+    #status {
+      margin-top: 25px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>PINGISTURNERING</h1>
+
+  <google-cast-launcher></google-cast-launcher>
+
+  <p>Tryck på Cast-symbolen för att starta TV-mottagaren.</p>
+
+  <div id="status">Laddar Google Cast...</div>
+
+  <button onclick="startCast()">Starta Pingisturnering TV</button>
+</body>
+</html>

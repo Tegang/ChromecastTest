@@ -38,8 +38,14 @@
             "Ansluten till Chromecast.";
         })
         .catch(error => {
+          console.error("Cast-fel:", error);
           document.getElementById("status").textContent =
-            "Fel: " + JSON.stringify(error);
+            "Fel: " + JSON.stringify({
+              code: error.code,
+              description: error.description,
+              details: error.details,
+              message: error.message
+            });
         });
     }
   </script>

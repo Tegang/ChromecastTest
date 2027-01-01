@@ -48,6 +48,15 @@
             });
         });
     }
+
+    function stopCast() {
+      const context = cast.framework.CastContext.getInstance();
+    
+      context.endCurrentSession(true);
+    
+      document.getElementById("status").textContent =
+        "Begäran om frånkoppling skickad.";
+    }
   </script>
 
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
@@ -94,5 +103,6 @@
   <div id="status">Laddar Google Cast...</div>
 
   <button onclick="startCast()">Starta Pingisturnering TV</button>
+  <button onclick="stopCast()">Återställ Cast-anslutning</button>
 </body>
 </html>
